@@ -1,0 +1,327 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>会社のお金の流れ診断｜30秒でわかる、あなたの会社のお金のクセ</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="5つの質問で、あなたの会社のお金の流れのタイプがわかる30秒診断。">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Shippori+Mincho:wght@700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0F1E33; --bg2: #16294A; --card: #FFFFFF; --ink: #1B2433; --sub: #6B7486;
+    --gold: #C9A24B; --gold2: #8E6E26; --line: #E3E6EC;
+    --accent: #C9A24B; --accent-dark: #8E6E26; --accent-soft: #F7F0DF;
+    --mincho: "Shippori Mincho", serif;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; }
+  body {
+    min-height: 100vh; color: var(--ink);
+    font-family: "Zen Kaku Gothic New", "Hiragino Kaku Gothic ProN", sans-serif;
+    background: radial-gradient(ellipse at 50% -10%, #2A4677 0, transparent 60%), var(--bg);
+    background-attachment: fixed; overflow-x: hidden;
+  }
+  .wrap { max-width: 460px; margin: 0 auto; padding: 14px 16px 44px; }
+  .proto { text-align: center; font-size: 11px; color: #0F1E33; background: #F2D27A; border-radius: 999px; padding: 4px 10px; margin: 0 auto 10px; width: fit-content; font-weight: 700; }
+  .brand { text-align: center; font-size: 12px; color: #B9C3D6; letter-spacing: .08em; }
+  .brand b { color: var(--gold); }
+  .screen { animation: in .45s cubic-bezier(.2,.8,.2,1); }
+  .screen.out { animation: out .22s ease forwards; }
+  @keyframes in { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  @keyframes out { to { opacity: 0; transform: translateY(-8px); } }
+
+  .card { background: var(--card); border-radius: 16px; padding: 18px 16px; box-shadow: 0 12px 30px #0006; }
+  .card h3 { margin: 0 0 10px; font-size: 14px; color: var(--accent-dark); letter-spacing: .06em; }
+
+  /* スタート */
+  .hero { text-align: center; color: #fff; padding-top: 10px; }
+  .hero .sub { color: var(--gold); font-size: 13px; letter-spacing: .25em; margin-top: 14px; }
+  .hero h1 { margin: 8px 0 0; font-family: var(--mincho); font-size: 34px; line-height: 1.3; letter-spacing: .04em; }
+  .hero h1 small { display: block; font-family: "Zen Kaku Gothic New", sans-serif; font-size: 15px; font-weight: 500; color: #D5DCEA; margin-top: 8px; letter-spacing: .04em; }
+  .guide { display: flex; align-items: flex-end; gap: 10px; margin: 18px 0 0; text-align: left; }
+  .avatar { width: 76px; height: 76px; flex-shrink: 0; border-radius: 50%; background: linear-gradient(160deg, #F7F0DF, #E2C77F); display: grid; place-items: center; font-size: 40px; border: 3px solid var(--gold); animation: bob 2.6s ease-in-out infinite; overflow: hidden; box-shadow: 0 6px 16px #0006; }
+  .avatar img { width: 100%; height: 100%; object-fit: cover; display: block; }
+  .avatar.big { width: 112px; height: 112px; }
+  @keyframes bob { 50% { transform: translateY(-5px); } }
+  .bubble { flex: 1; position: relative; color: var(--ink); font-size: 14.5px; line-height: 1.8; min-height: 6.6em; }
+  .bubble .who { font-size: 11px; color: var(--sub); }
+  .bubble b { color: var(--accent-dark); }
+  .types { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 16px 0 4px; }
+  .tb { background: #ffffff12; border: 1px solid #ffffff30; border-radius: 12px; padding: 10px 2px 8px; font-size: 11px; color: #D5DCEA; }
+  .tb .e { font-size: 26px; filter: grayscale(1) brightness(1.6); opacity: .55; }
+  .btn { display: block; width: 100%; border: 0; cursor: pointer; font: inherit; font-weight: 900; font-size: 18px; letter-spacing: .08em; padding: 17px; border-radius: 12px; text-align: center; text-decoration: none; }
+  .btn-start { margin-top: 18px; color: #2A1C05; background: linear-gradient(180deg, #F4DC97, #C9A24B); box-shadow: 0 5px 0 #7A5C1C, 0 0 24px #C9A24B55; animation: pulse 1.8s ease-in-out infinite; }
+  @keyframes pulse { 50% { transform: scale(1.025); } }
+  .btn:active { transform: translateY(4px) !important; box-shadow: none !important; }
+  .fine { font-size: 12px; color: #9DA9BF; text-align: center; margin-top: 12px; }
+
+  /* 質問 */
+  .qbar { display: flex; align-items: center; gap: 10px; margin: 14px 0 14px; font-size: 13px; color: var(--gold); font-weight: 700; }
+  .qbar .g { flex: 1; height: 8px; background: #ffffff22; border-radius: 99px; overflow: hidden; }
+  .qbar .g i { display: block; height: 100%; background: linear-gradient(90deg, #C9A24B, #F4DC97); transition: width .4s; }
+  .qhead { display: flex; align-items: flex-end; gap: 10px; margin-bottom: 14px; }
+  .qhead .avatar { width: 62px; height: 62px; font-size: 32px; }
+  .qhead .card { flex: 1; padding: 14px; }
+  .qn { font-size: 11px; color: var(--sub); }
+  .qt { font-size: 18px; font-weight: 900; line-height: 1.55; margin-top: 3px; }
+  .opts { display: grid; gap: 10px; }
+  .opt { display: flex; align-items: center; gap: 12px; width: 100%; text-align: left; font: inherit; font-weight: 700; font-size: 15px; line-height: 1.5; color: var(--ink);
+         background: #fff; border: 2px solid transparent; border-radius: 12px; padding: 13px 14px; cursor: pointer;
+         box-shadow: 0 4px 12px #0004; transition: border-color .12s, background .12s; opacity: 0; animation: in .35s forwards; }
+  .opt .ico { font-size: 22px; flex-shrink: 0; }
+  .opt.sel { border-color: var(--gold); background: var(--accent-soft); }
+  @media (hover: hover) { .opt:hover { border-color: var(--gold); background: var(--accent-soft); } }
+  .back { background: none; border: 0; color: #9DA9BF; font: inherit; font-size: 14px; margin-top: 14px; cursor: pointer; }
+
+  /* 分析中 */
+  .think { text-align: center; padding-top: 60px; color: #fff; }
+  .meter { position: relative; width: 200px; height: 200px; margin: 0 auto; }
+  .meter .ring { position: absolute; inset: 0; border-radius: 50%; border: 3px solid #ffffff22; border-top-color: var(--gold); animation: spin 1s linear infinite; }
+  .meter .ring.r2 { inset: 26px; border-top-color: #8FC3FF; animation-duration: 1.4s; animation-direction: reverse; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .meter .e { position: absolute; inset: 0; display: grid; place-items: center; font-size: 60px; }
+  .think p { font-size: 18px; font-weight: 700; margin-top: 22px; }
+
+  /* 結果 */
+  .you { text-align: center; font-size: 14px; color: #C6CFDF; margin-top: 10px; letter-spacing: .08em; }
+  .rcard { margin-top: 10px; text-align: center; border-top: 6px solid var(--accent); }
+  .rcard .emb { width: 120px; height: 120px; margin: 4px auto 8px; border-radius: 50%; background: var(--accent-soft); border: 4px solid var(--accent); display: grid; place-items: center; font-size: 62px; animation: pop .7s cubic-bezier(.2,1.6,.4,1); }
+  @keyframes pop { from { transform: scale(.3); opacity: 0; } }
+  .rcard .tname { font-family: var(--mincho); font-size: 32px; line-height: 1.25; color: var(--accent-dark); }
+  .rcard .tcatch { font-size: 13px; color: var(--sub); margin-top: 4px; }
+  .rcard .desc { font-size: 14.5px; line-height: 1.85; text-align: left; margin-top: 12px; }
+  .rcard .desc b { color: var(--accent-dark); }
+  .signs { list-style: none; padding: 0; margin: 0; }
+  .signs li { position: relative; padding: 8px 0 8px 26px; font-size: 14px; line-height: 1.6; border-bottom: 1px dashed var(--line); }
+  .signs li:last-child { border-bottom: 0; }
+  .signs li::before { content: "✓"; position: absolute; left: 4px; top: 8px; color: var(--accent); font-weight: 900; }
+  .stat { display: grid; grid-template-columns: 98px 1fr 32px; align-items: center; gap: 8px; margin: 9px 0; font-size: 13px; font-weight: 700; }
+  .stat .track { height: 10px; background: #EEF0F4; border-radius: 99px; overflow: hidden; }
+  .stat .fill { height: 100%; width: 0; background: linear-gradient(90deg, var(--accent-dark), var(--accent)); border-radius: 99px; transition: width 1s cubic-bezier(.2,.8,.2,1); }
+  .stat .v { text-align: right; color: var(--accent-dark); }
+  .lock { position: relative; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px 10px 42px; margin: 8px 0; background: #FAFBFC; }
+  .lock .k { position: absolute; left: 12px; top: 50%; transform: translateY(-50%); font-size: 18px; }
+  .lock .t { font-size: 14px; font-weight: 700; color: var(--ink); }
+  .lock .blur { font-size: 12.5px; color: #8892A3; filter: blur(4px); user-select: none; line-height: 1.6; margin-top: 2px; }
+  .cta { margin-top: 16px; text-align: center; background: linear-gradient(180deg, #FFFDF7, #F7F0DF); border: 2px solid var(--gold); }
+  .cta .ct { font-size: 16px; font-weight: 900; line-height: 1.7; }
+  .cta .ct b { color: var(--gold2); font-size: 20px; }
+  .cta .cs { font-size: 13px; color: var(--sub); line-height: 1.7; margin-top: 6px; }
+  .btn-cta { margin-top: 14px; color: #fff; background: linear-gradient(180deg, #2B4E86, #16294A); box-shadow: 0 5px 0 #0A1526, 0 0 22px #2B4E8655; }
+  .row { display: flex; gap: 10px; margin-top: 16px; }
+  .btn-sub { flex: 1; font-size: 15px; padding: 13px; color: #fff; background: #ffffff14; border: 1px solid #ffffff40; }
+  .coin { position: fixed; top: -24px; z-index: 5; pointer-events: none; font-size: 20px; animation: fall linear forwards; }
+  @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
+  footer { text-align: center; font-size: 11px; color: #8592AA; margin-top: 28px; line-height: 1.8; }
+  footer a { color: var(--gold); font-weight: 700; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="proto">試作版（イメージ）― 絵・文章は仮のものです</div>
+  <div class="brand"><b>◆</b> キャッシュフロー再生プロデューサー 松田浩一 <b>◆</b></div>
+  <main id="app"></main>
+  <footer>
+    <a href="https://yorisou36rai.com/" target="_blank" rel="noopener">▶ 中小企業診断士・行政書士 松田浩一事務所</a><br><br>
+    ※この診断は、お金の流れの傾向をつかむための簡易的なものです。<br>実際の経営判断は、専門家にご相談ください。
+  </footer>
+</div>
+<script>
+// ===== ここから下の「設定」を書き換えると、別の業種の診断に作り替えられる =====
+const CONFIG = {
+  contactUrl: "https://yorisou36rai.com/contact/",
+  guideName: "松田",          // 案内役の名前
+  guideImg: "img/guide_face.webp", // 案内役の絵（試作用の架空のキャラ）
+  title: "会社のお金の流れ診断",
+  subtitle: "30秒でわかる、あなたの会社のお金のクセ",
+  welcome: "こんにちは、キャッシュフロー再生プロデューサーの松田です。<br>5つの質問に答えるだけで、あなたの会社の<b>お金の流れのタイプ</b>がわかります。<br>直感で選んでくださいね。",
+};
+
+const questions = [
+  { q: "いまの会社のお金の状況、いちばん近いのは？", o: [
+    ["🧮", "通帳を見て「たぶん大丈夫」と感覚で判断している"],
+    ["📈", "売上は伸びているのに、手元のお金が増えない"],
+    ["👛", "会社のお金と自分のお金を、ときどき行き来させている"],
+    ["🏦", "お金は貯まっているが、使い道は決めていない"] ] },
+  { q: "先々のお金の出入りの予定（資金繰り表）は？", o: [
+    ["💭", "作っていない。だいたい頭の中にある"],
+    ["📅", "作っているが、入金が遅れて予定がずれやすい"],
+    ["🙋", "経理は自分か家族が兼ねていて、そこまで手が回らない"],
+    ["📊", "毎月作っていて、余裕もしっかりある"] ] },
+  { q: "支払いが重なって、お金が足りなくなりそうなときは？", o: [
+    ["🔥", "そのときになってから考える"],
+    ["⏳", "取引先からの入金を待つしかない"],
+    ["💳", "社長個人のお金で立て替える"],
+    ["🛡️", "足りなくならないよう、多めに貯めてある"] ] },
+  { q: "銀行の融資や補助金については？", o: [
+    ["🤷", "よく分からないので、手を付けていない"],
+    ["🔁", "借入の返済が重く、利益が返済で消えていく"],
+    ["🤝", "社長個人の信用や保証で借りている"],
+    ["🙅", "借金はしない主義。補助金も使ったことがない"] ] },
+  { q: "いま、いちばん気になっていることは？", o: [
+    ["❓", "結局、会社にいくら残るのか分からない"],
+    ["📉", "黒字のはずなのに、毎月苦しい"],
+    ["👤", "自分がいないと、会社のお金が回らない"],
+    ["🚀", "次の一手（投資・拡大・引き継ぎ）に踏み出せない"] ] },
+];
+// 選択肢の並び順：0=どんぶり勘定 / 1=穴あきバケツ / 2=大黒柱 / 3=金庫番
+const types = [
+  { name: "どんぶり勘定タイプ", catch: "勘と経験で舵を切る、船長型", emoji: "🍚", color: "#D9822B", dark: "#9A5414", soft: "#FBEBDC",
+    desc: "お客さまと現場をよく見ていて、<b>商売の勘が鋭い</b>のが強み。<br>ただ、お金の流れが「見えていない」ぶん、気づいたときには手遅れ…ということが起きやすい傾向があります。",
+    signs: ["月末になって残高に驚くことがある", "利益と手元のお金の差を説明しにくい", "税金の支払いの時期にあわてる"] },
+  { name: "穴あきバケツタイプ", catch: "がんばるほど忙しくなる、働き者型", emoji: "🪣", color: "#C9483B", dark: "#8C2A20", soft: "#FBE4E1",
+    desc: "売上をつくる力は十分。<b>営業力のある会社</b>に多いタイプです。<br>ただ、入金の遅れ・在庫・返済などの「見えない穴」から、お金がこぼれている傾向があります。",
+    signs: ["黒字なのに、お金がいつも足りない", "売上が増えるほど、支払いが先に来て苦しくなる", "返済のために借りる、をくり返している"] },
+  { name: "大黒柱タイプ", catch: "社長ひとりで会社を支える、親分型", emoji: "🏯", color: "#6A55C2", dark: "#43348A", soft: "#ECE8FA",
+    desc: "いざというとき<b>社長が身を切って会社を守れる</b>、責任感の強いタイプ。<br>ただ、会社のお金と社長のお金の境目があいまいで、社長がいないと回らない形になりやすい傾向があります。",
+    signs: ["会社のお金が足りないと、自分の財布から出す", "取引や借入が、社長個人の信用に頼っている", "自分が倒れたら…と考えると不安になる"] },
+  { name: "金庫番タイプ", catch: "守りは鉄壁、慎重な堅実型", emoji: "🔐", color: "#2E8C7A", dark: "#1B5E51", soft: "#DFF3EE",
+    desc: "お金の管理がしっかりしていて、<b>つぶれにくい会社</b>をつくれるタイプ。<br>ただ、守りを固めるあまり、補助金や投資など「お金を増やす打ち手」を見送っている傾向があります。",
+    signs: ["借入や補助金は、なるべく使わないようにしている", "やりたい事業があっても、先送りにしがち", "貯めたお金の使い道や、引き継ぎ方が決まっていない"] },
+];
+const stats = ["見える化", "回収のはやさ", "公私の区別", "攻めの一手"];
+const locked = ["あなたのタイプの「お金がこぼれる場所」", "今日からできる、お金の流れの整え方", "使えるかもしれない補助金・融資"];
+const dummy = "ここには、あなたの会社のタイプに合わせた具体的なアドバイスが入ります。";
+// ===== 設定ここまで =====
+
+const app = document.getElementById("app");
+const root = document.documentElement.style;
+let step = 0, answers = [], typing = null;
+
+function show(html, after) {
+  const old = app.firstElementChild;
+  const put = () => { app.innerHTML = `<section class="screen">${html}</section>`; window.scrollTo({ top: 0, behavior: "smooth" }); after && after(); };
+  if (old) { old.classList.add("out"); setTimeout(put, 220); } else put();
+}
+
+function typeText(el, html) {
+  clearInterval(typing);
+  const parts = html.split(/(<[^>]+>)/).filter(Boolean);
+  let out = "", pi = 0, ci = 0;
+  typing = setInterval(() => {
+    if (pi >= parts.length) { clearInterval(typing); el.innerHTML = out; return; }
+    const p = parts[pi];
+    if (p.startsWith("<")) { out += p; pi++; }
+    else { out += p[ci++]; if (ci >= p.length) { pi++; ci = 0; } }
+    el.innerHTML = out;
+  }, 30);
+}
+
+function setAccent(c, d, s) { root.setProperty("--accent", c); root.setProperty("--accent-dark", d); root.setProperty("--accent-soft", s); }
+
+function start() {
+  setAccent("#C9A24B", "#8E6E26", "#F7F0DF");
+  show(`
+    <div class="hero">
+      <div class="sub">― 5つの質問でわかる ―</div>
+      <h1>${CONFIG.title}<small>${CONFIG.subtitle}</small></h1>
+      <div class="guide">
+        <div class="avatar big"><img src="${CONFIG.guideImg}" alt="${CONFIG.guideName}"></div>
+        <div class="card bubble"><div class="who">${CONFIG.guideName}</div><div id="msg"></div></div>
+      </div>
+      <div class="types">${types.map((t) => `<div class="tb"><div class="e">${t.emoji}</div>？？？</div>`).join("")}</div>
+      <button class="btn btn-start" id="go">▶ 診断をはじめる</button>
+      <div class="fine">⏱ 30秒・無料・登録なしで結果が見られます</div>
+    </div>`, () => {
+    typeText(document.getElementById("msg"), CONFIG.welcome);
+    document.getElementById("go").onclick = () => { step = 0; answers = []; ask(); };
+  });
+}
+
+function ask() {
+  clearInterval(typing);
+  const { q, o } = questions[step];
+  show(`
+    <div class="qbar">Q${step + 1} / ${questions.length}<div class="g"><i style="width:${(step / questions.length) * 100}%"></i></div></div>
+    <div class="qhead">
+      <div class="avatar"><img src="${CONFIG.guideImg}" alt=""></div>
+      <div class="card"><div class="qn">${CONFIG.guideName}</div><div class="qt">${q}</div></div>
+    </div>
+    <div class="opts">
+      ${o.map(([ico, t], i) => `<button class="opt" data-i="${i}" style="animation-delay:${i * 70}ms"><span class="ico">${ico}</span>${t}</button>`).join("")}
+    </div>
+    ${step > 0 ? `<button class="back" id="back">← ひとつ前に戻る</button>` : ""}`, () => {
+    app.querySelectorAll(".opt").forEach((b) => b.onclick = () => {
+      b.classList.add("sel");
+      answers[step] = +b.dataset.i;
+      setTimeout(() => { step++; step < questions.length ? ask() : thinking(); }, 260);
+    });
+    const back = document.getElementById("back");
+    if (back) back.onclick = () => { step--; ask(); };
+  });
+}
+
+function thinking() {
+  show(`<div class="think"><div class="meter"><div class="ring"></div><div class="ring r2"></div><div class="e">💴</div></div>
+    <p>お金の流れを分析中…</p></div>`);
+  setTimeout(result, 1800);
+}
+
+function result() {
+  const score = [0, 0, 0, 0];
+  answers.forEach((a) => score[a]++);
+  // 同点のときは、Q5（いちばん気になっていること）の答えを優先
+  const max = Math.max(...score);
+  let idx = score.indexOf(max);
+  if (score.filter((s) => s === max).length > 1 && score[answers[4]] === max) idx = answers[4];
+  const t = types[idx];
+  // ステータス：選んだタイプが多いほど、そのタイプの弱点の項目が低くなる
+  const val = score.map((s) => Math.max(18, Math.round(88 - (s / questions.length) * 66)));
+  setAccent(t.color, t.dark, t.soft);
+  show(`
+    <div class="you">あなたの会社のお金の流れは…</div>
+    <div class="card rcard">
+      <div class="emb">${t.emoji}</div>
+      <div class="tname">${t.name}</div>
+      <div class="tcatch">${t.catch}</div>
+      <div class="desc">${t.desc}</div>
+    </div>
+    <div class="card" style="margin-top:14px"><h3>▼ こんなこと、ありませんか？</h3>
+      <ul class="signs">${t.signs.map((s) => `<li>${s}</li>`).join("")}</ul>
+    </div>
+    <div class="card" style="margin-top:14px"><h3>▼ お金の流れの通信簿</h3>
+      ${stats.map((a, i) => `<div class="stat"><span>${a}</span><div class="track"><div class="fill" data-w="${val[i]}"></div></div><span class="v">${val[i]}</span></div>`).join("")}
+    </div>
+    <div class="card" style="margin-top:14px"><h3>▼ ここから先は、無料相談でお話しします</h3>
+      ${locked.map((s) => `<div class="lock"><span class="k">🔒</span><div class="t">${s}</div><div class="blur">${dummy}</div></div>`).join("")}
+    </div>
+    <div class="card cta">
+      <div class="ct">「${t.name}」の会社が<br>お金を残すための<b>次の一手</b>、<br>一緒に整理しませんか？</div>
+      <div class="cs">初回<b>30分は無料</b>でご相談いただけます。<br>訪問・Zoom どちらでも対応します。</div>
+      <a class="btn btn-cta" href="${CONFIG.contactUrl}" target="_blank" rel="noopener">無料で相談してみる ▶</a>
+    </div>
+    <div class="row">
+      <button class="btn btn-sub" id="share">結果をシェア</button>
+      <button class="btn btn-sub" id="again">もう一度</button>
+    </div>`, () => {
+    setTimeout(() => app.querySelectorAll(".fill").forEach((f) => f.style.width = f.dataset.w + "%"), 300);
+    coins();
+    document.getElementById("again").onclick = start;
+    document.getElementById("share").onclick = () => {
+      const text = `うちの会社のお金の流れは「${t.name}」でした。あなたの会社は？ #お金の流れ診断`;
+      const url = location.origin + location.pathname;
+      if (navigator.share) navigator.share({ text, url }).catch(() => {});
+      else window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`, "_blank");
+    };
+  });
+}
+
+function coins() {
+  for (let i = 0; i < 26; i++) {
+    const c = document.createElement("div");
+    c.className = "coin"; c.textContent = i % 3 ? "🪙" : "✨";
+    c.style.left = Math.random() * 100 + "vw";
+    c.style.animationDuration = 2.2 + Math.random() * 2 + "s";
+    c.style.animationDelay = Math.random() * 0.6 + "s";
+    document.body.appendChild(c);
+    setTimeout(() => c.remove(), 5200);
+  }
+}
+
+start();
+</script>
+</body>
+</html>
