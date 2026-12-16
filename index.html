@@ -24,7 +24,7 @@
     background: radial-gradient(ellipse at 50% -10%, #2A4677 0, transparent 60%), var(--bg);
     background-attachment: fixed; overflow-x: hidden;
   }
-  .wrap { max-width: 460px; margin: 0 auto; padding: 14px 16px 44px; }
+  .wrap { max-width: 460px; margin: 0 auto; padding: 14px 16px 96px; }
   .proto { text-align: center; font-size: 11px; color: #0F1E33; background: #F2D27A; border-radius: 999px; padding: 4px 10px; margin: 0 auto 10px; width: fit-content; font-weight: 700; }
   .brand { text-align: center; font-size: 12px; color: #B9C3D6; letter-spacing: .08em; }
   .brand b { color: var(--gold); }
@@ -88,7 +88,8 @@
   /* 結果 */
   .you { text-align: center; font-size: 14px; color: #C6CFDF; margin-top: 10px; letter-spacing: .08em; }
   .rcard { margin-top: 10px; text-align: center; border-top: 6px solid var(--accent); }
-  .rcard .emb { width: 120px; height: 120px; margin: 4px auto 8px; border-radius: 50%; background: var(--accent-soft); border: 4px solid var(--accent); display: grid; place-items: center; font-size: 62px; animation: pop .7s cubic-bezier(.2,1.6,.4,1); }
+  .rcard .emb img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%; display: block; }
+  .rcard .emb { width: 140px; height: 140px; overflow: hidden; margin: 4px auto 8px; border-radius: 50%; background: var(--accent-soft); border: 4px solid var(--accent); display: grid; place-items: center; font-size: 62px; animation: pop .7s cubic-bezier(.2,1.6,.4,1); }
   @keyframes pop { from { transform: scale(.3); opacity: 0; } }
   .rcard .tname { font-family: var(--mincho); font-size: 32px; line-height: 1.25; color: var(--accent-dark); }
   .rcard .tcatch { font-size: 13px; color: var(--sub); margin-top: 4px; }
@@ -111,8 +112,27 @@
   .cta .ct b { color: var(--gold2); font-size: 20px; }
   .cta .cs { font-size: 13px; color: var(--sub); line-height: 1.7; margin-top: 6px; }
   .btn-cta { margin-top: 14px; color: #fff; background: linear-gradient(180deg, #2B4E86, #16294A); box-shadow: 0 5px 0 #0A1526, 0 0 22px #2B4E8655; }
-  .row { display: flex; gap: 10px; margin-top: 16px; }
-  .btn-sub { flex: 1; font-size: 15px; padding: 13px; color: #fff; background: #ffffff14; border: 1px solid #ffffff40; }
+  .cta { margin-top: 18px; padding-top: 0; overflow: hidden; }
+  .cta-tag { margin: 0 -16px 14px; padding: 9px; background: var(--gold); color: #2A1C05; font-weight: 900; font-size: 14px; letter-spacing: .08em; }
+  .cta .ct { margin-bottom: 10px; }
+  .cta .lock { text-align: left; }
+  .cta-lead { margin-top: 16px; font-size: 14px; font-weight: 900; color: #C0392B; letter-spacing: .06em; animation: bob 1.6s ease-in-out infinite; }
+  .btn-cta { position: relative; overflow: hidden; margin-top: 6px; font-size: 20px; padding: 19px 12px;
+             color: #fff; background: linear-gradient(180deg, #F0643C, #C7361A); box-shadow: 0 6px 0 #8A2410, 0 0 0 0 #F0643C88;
+             animation: ctaPulse 1.8s ease-in-out infinite; }
+  .btn-cta .ci { margin-right: 6px; }
+  .btn-cta .ca { display: inline-block; margin-left: 8px; animation: nudge 1s ease-in-out infinite; }
+  .btn-cta::after { content: ""; position: absolute; top: 0; left: -60%; width: 40%; height: 100%;
+                    background: linear-gradient(100deg, transparent, #ffffff80, transparent); transform: skewX(-20deg); animation: shine 2.6s ease-in-out infinite; }
+  @keyframes ctaPulse { 0%, 100% { transform: scale(1); box-shadow: 0 6px 0 #8A2410, 0 0 0 0 #F0643C88; } 50% { transform: scale(1.03); box-shadow: 0 6px 0 #8A2410, 0 0 0 12px #F0643C00; } }
+  @keyframes nudge { 50% { transform: translateX(5px); } }
+  @keyframes shine { 0%, 55% { left: -60%; } 100% { left: 130%; } }
+  .cs2 { font-size: 11.5px; color: var(--sub); margin-top: 8px; }
+  .sticky { position: fixed; left: 50%; bottom: 14px; z-index: 6; width: min(428px, calc(100% - 32px)); transform: translate(-50%, 140%);
+            display: block; text-align: center; text-decoration: none; color: #fff; font-weight: 900; font-size: 15.5px; padding: 15px 10px; border-radius: 999px;
+            background: linear-gradient(180deg, #F0643C, #C7361A); box-shadow: 0 6px 20px #000a; transition: transform .45s cubic-bezier(.2,.8,.2,1); }
+  .sticky.on { transform: translate(-50%, 0); }
+  .sticky.on.hide { transform: translate(-50%, 140%); }
   .coin { position: fixed; top: -24px; z-index: 5; pointer-events: none; font-size: 20px; animation: fall linear forwards; }
   @keyframes fall { to { transform: translateY(110vh) rotate(360deg); } }
   footer { text-align: center; font-size: 11px; color: #8592AA; margin-top: 28px; line-height: 1.8; }
@@ -140,51 +160,58 @@ const CONFIG = {
   welcome: "こんにちは、キャッシュフロー再生プロデューサーの松田です。<br>5つの質問に答えるだけで、あなたの会社の<b>お金の流れのタイプ</b>がわかります。<br>直感で選んでくださいね。",
 };
 
+// 選択肢は必ず「0=どんぶり勘定 / 1=穴あきバケツ / 2=眠れる獅子 / 3=ワンオペ操縦士」の順に書く（画面では毎回シャッフルして表示）
 const questions = [
-  { q: "いまの会社のお金の状況、いちばん近いのは？", o: [
-    ["🧮", "通帳を見て「たぶん大丈夫」と感覚で判断している"],
-    ["📈", "売上は伸びているのに、手元のお金が増えない"],
-    ["👛", "会社のお金と自分のお金を、ときどき行き来させている"],
-    ["🏦", "お金は貯まっているが、使い道は決めていない"] ] },
-  { q: "先々のお金の出入りの予定（資金繰り表）は？", o: [
-    ["💭", "作っていない。だいたい頭の中にある"],
-    ["📅", "作っているが、入金が遅れて予定がずれやすい"],
-    ["🙋", "経理は自分か家族が兼ねていて、そこまで手が回らない"],
-    ["📊", "毎月作っていて、余裕もしっかりある"] ] },
-  { q: "支払いが重なって、お金が足りなくなりそうなときは？", o: [
-    ["🔥", "そのときになってから考える"],
-    ["⏳", "取引先からの入金を待つしかない"],
-    ["💳", "社長個人のお金で立て替える"],
-    ["🛡️", "足りなくならないよう、多めに貯めてある"] ] },
-  { q: "銀行の融資や補助金については？", o: [
-    ["🤷", "よく分からないので、手を付けていない"],
-    ["🔁", "借入の返済が重く、利益が返済で消えていく"],
-    ["🤝", "社長個人の信用や保証で借りている"],
-    ["🙅", "借金はしない主義。補助金も使ったことがない"] ] },
+  { q: "いまの会社の状態に、いちばん近いのは？", o: [
+    ["📈", "売上はあるのに、思ったほど利益が残らない"],
+    ["💧", "決算は黒字なのに、手元のお金がいつも足りない"],
+    ["🌱", "経営は安定しているが、ここ数年あまり伸びていない"],
+    ["🏆", "業績もお金も順調。ただ、忙しさは増える一方"] ] },
+  { q: "毎月の数字（利益やお金の残り）の見方は？", o: [
+    ["💭", "通帳の残高を見て、感覚で判断している"],
+    ["📅", "利益はわかるが、入金と支払いのズレに振り回される"],
+    ["🗂️", "数字は税理士さん任せで、あまり見ていない"],
+    ["📊", "自分でしっかり見ているが、一緒に考える相手はいない"] ] },
+  { q: "設備投資や新しい事業については？", o: [
+    ["💸", "値引きや経費がかさみ、投資に回す利益が出ない"],
+    ["⏳", "やりたいが、先にお金が出ていくのが怖い"],
+    ["🙅", "借金はしたくないので、いまは考えていない"],
+    ["🚀", "考えているが、決めるのはいつも自分ひとり"] ] },
+  { q: "銀行の融資については？", o: [
+    ["🧾", "自社の数字を、銀行にうまく説明できる自信がない"],
+    ["🔁", "返済が重く、利益が返済で消えていく"],
+    ["🏦", "借りたことがない／借り方がよくわからない"],
+    ["🤔", "借りられるが、借りるべきかはひとりで悩む"] ] },
   { q: "いま、いちばん気になっていることは？", o: [
-    ["❓", "結局、会社にいくら残るのか分からない"],
-    ["📉", "黒字のはずなのに、毎月苦しい"],
-    ["👤", "自分がいないと、会社のお金が回らない"],
-    ["🚀", "次の一手（投資・拡大・引き継ぎ）に踏み出せない"] ] },
+    ["❓", "がんばって売っているのに、なぜ利益が残らないのか"],
+    ["😣", "黒字なのに、毎月の支払いが苦しい"],
+    ["🦁", "このままでいいのか。もっと伸ばせるはずなのに"],
+    ["🧭", "最後の経営判断を自分だけでしていて、相談できる人がいない"] ] },
 ];
-// 選択肢の並び順：0=どんぶり勘定 / 1=穴あきバケツ / 2=大黒柱 / 3=金庫番
 const types = [
-  { name: "どんぶり勘定タイプ", catch: "勘と経験で舵を切る、船長型", emoji: "🍚", color: "#D9822B", dark: "#9A5414", soft: "#FBEBDC",
-    desc: "お客さまと現場をよく見ていて、<b>商売の勘が鋭い</b>のが強み。<br>ただ、お金の流れが「見えていない」ぶん、気づいたときには手遅れ…ということが起きやすい傾向があります。",
-    signs: ["月末になって残高に驚くことがある", "利益と手元のお金の差を説明しにくい", "税金の支払いの時期にあわてる"] },
-  { name: "穴あきバケツタイプ", catch: "がんばるほど忙しくなる、働き者型", emoji: "🪣", color: "#C9483B", dark: "#8C2A20", soft: "#FBE4E1",
-    desc: "売上をつくる力は十分。<b>営業力のある会社</b>に多いタイプです。<br>ただ、入金の遅れ・在庫・返済などの「見えない穴」から、お金がこぼれている傾向があります。",
-    signs: ["黒字なのに、お金がいつも足りない", "売上が増えるほど、支払いが先に来て苦しくなる", "返済のために借りる、をくり返している"] },
-  { name: "大黒柱タイプ", catch: "社長ひとりで会社を支える、親分型", emoji: "🏯", color: "#6A55C2", dark: "#43348A", soft: "#ECE8FA",
-    desc: "いざというとき<b>社長が身を切って会社を守れる</b>、責任感の強いタイプ。<br>ただ、会社のお金と社長のお金の境目があいまいで、社長がいないと回らない形になりやすい傾向があります。",
-    signs: ["会社のお金が足りないと、自分の財布から出す", "取引や借入が、社長個人の信用に頼っている", "自分が倒れたら…と考えると不安になる"] },
-  { name: "金庫番タイプ", catch: "守りは鉄壁、慎重な堅実型", emoji: "🔐", color: "#2E8C7A", dark: "#1B5E51", soft: "#DFF3EE",
-    desc: "お金の管理がしっかりしていて、<b>つぶれにくい会社</b>をつくれるタイプ。<br>ただ、守りを固めるあまり、補助金や投資など「お金を増やす打ち手」を見送っている傾向があります。",
-    signs: ["借入や補助金は、なるべく使わないようにしている", "やりたい事業があっても、先送りにしがち", "貯めたお金の使い道や、引き継ぎ方が決まっていない"] },
+  { name: "どんぶり勘定タイプ", img: "img/type_don.webp", catch: "売る力は一流、残す仕組みはこれから", emoji: "🍚", color: "#D9822B", dark: "#9A5414", soft: "#FBEBDC",
+    desc: "お客さまと現場をよく見ていて、<b>売る力がある会社</b>に多いタイプです。<br>ただ、値引き・経費・原価の内わけが見えにくく、「売上のわりに利益が残らない」傾向があります。",
+    signs: ["売上が増えても、利益はあまり変わらない", "どの商品・どのお客さまで儲かっているか、はっきりしない", "月末の残高を見て、感覚で判断している"],
+    locked: ["利益がどこで消えているか、の見つけ方", "利益を残すための、数字の見方"],
+    service: "損益の改善", next: "利益を残す" },
+  { name: "穴あきバケツタイプ", img: "img/type_bucket.webp", catch: "黒字なのに苦しい、働き者型", emoji: "🪣", color: "#C9483B", dark: "#8C2A20", soft: "#FBE4E1",
+    desc: "利益を出す力は十分。<b>しっかり稼げている会社</b>に多いタイプです。<br>ただ、入金の遅れ・在庫・返済などの「見えない穴」から、お金がこぼれている傾向があります。",
+    signs: ["黒字なのに、お金がいつも足りない", "売上が増えるほど、支払いが先に来て苦しくなる", "返済のために借りる、をくり返している"],
+    locked: ["お金がこぼれている「穴」の見つけ方", "手元にお金を残す、資金繰りの整え方"],
+    service: "資金繰りの改善", next: "お金を残す" },
+  { name: "眠れる獅子タイプ", img: "img/type_lion.webp", catch: "本当の力を、まだ出しきっていない実力派", emoji: "🦁", color: "#C08A1E", dark: "#7E5A10", soft: "#FBF1D9",
+    desc: "堅実な経営で、<b>つぶれにくい土台</b>ができているタイプです。<br>ただ、借り入れや設備投資を避けるあまり、「伸ばせるはずのところ」で足踏みしている傾向があります。",
+    signs: ["借金は、なるべくしたくない", "新しい設備や人への投資を、先送りにしている", "融資や補助金の使い方を、くわしく知らない"],
+    locked: ["あなたの会社が使えるかもしれない融資", "投資に踏み出すための、お金の計画の立て方"],
+    service: "融資の支援", next: "もう一段伸びる" },
+  { name: "ワンオペ操縦士タイプ", img: "img/type_pilot.webp", catch: "ひとりで会社を飛ばす、腕ききパイロット", emoji: "✈️", color: "#2E6FB5", dark: "#1B4A7E", soft: "#E0ECF8",
+    desc: "業績もお金も順調。<b>ひとりで会社を回せている</b>のは、それ自体がすごいことです。<br>ただ、大事な判断をいつも一人でしていて、「これで合っているか」を確かめる相手がいない傾向があります。",
+    signs: ["大事な決断は、いつも自分ひとりで決めている", "社員や家族には、お金や経営の悩みを話しにくい", "忙しくて、先のことをじっくり考える時間がとれない"],
+    locked: ["ひとりで抱えている判断の、整理のしかた", "相談相手（参謀）がいる経営の始め方"],
+    service: "経営のご相談", next: "さらに先へ進む" },
 ];
-const stats = ["見える化", "回収のはやさ", "公私の区別", "攻めの一手"];
-const locked = ["あなたのタイプの「お金がこぼれる場所」", "今日からできる、お金の流れの整え方", "使えるかもしれない補助金・融資"];
-const dummy = "ここには、あなたの会社のタイプに合わせた具体的なアドバイスが入ります。";
+const stats = ["利益を残す力", "お金を残す力", "攻めの一手", "相談できる体制"];
+const dummy = "ここには、あなたの会社のタイプに合わせた具体的なお話が入ります。";
 // ===== 設定ここまで =====
 
 const app = document.getElementById("app");
@@ -234,6 +261,7 @@ function start() {
 function ask() {
   clearInterval(typing);
   const { q, o } = questions[step];
+  const order = [0, 1, 2, 3].sort(() => Math.random() - 0.5);
   show(`
     <div class="qbar">Q${step + 1} / ${questions.length}<div class="g"><i style="width:${(step / questions.length) * 100}%"></i></div></div>
     <div class="qhead">
@@ -241,7 +269,7 @@ function ask() {
       <div class="card"><div class="qn">${CONFIG.guideName}</div><div class="qt">${q}</div></div>
     </div>
     <div class="opts">
-      ${o.map(([ico, t], i) => `<button class="opt" data-i="${i}" style="animation-delay:${i * 70}ms"><span class="ico">${ico}</span>${t}</button>`).join("")}
+      ${order.map((i, n) => `<button class="opt" data-i="${i}" style="animation-delay:${n * 70}ms"><span class="ico">${o[i][0]}</span>${o[i][1]}</button>`).join("")}
     </div>
     ${step > 0 ? `<button class="back" id="back">← ひとつ前に戻る</button>` : ""}`, () => {
     app.querySelectorAll(".opt").forEach((b) => b.onclick = () => {
@@ -263,10 +291,13 @@ function thinking() {
 function result() {
   const score = [0, 0, 0, 0];
   answers.forEach((a) => score[a]++);
-  // 同点のときは、Q5（いちばん気になっていること）の答えを優先
-  const max = Math.max(...score);
-  let idx = score.indexOf(max);
-  if (score.filter((s) => s === max).length > 1 && score[answers[4]] === max) idx = answers[4];
+  // Q1（いまの会社の状態）で「苦しい組（どんぶり・穴あき）」か「順調組（獅子・ワンオペ）」かを先に決める。
+  // 業績が良い会社に「お金が残らない」系の結果が出ないようにするため。
+  const group = answers[0] <= 1 ? [0, 1] : [2, 3];
+  // 組の中では、選んだ数が多い方。同じ数ならQ5（いちばん気になっていること）→Q1の順で決める
+  let [a, b] = group;
+  let idx = score[a] > score[b] ? a : score[b] > score[a] ? b
+          : group.includes(answers[4]) ? answers[4] : answers[0];
   const t = types[idx];
   // ステータス：選んだタイプが多いほど、そのタイプの弱点の項目が低くなる
   const val = score.map((s) => Math.max(18, Math.round(88 - (s / questions.length) * 66)));
@@ -274,7 +305,7 @@ function result() {
   show(`
     <div class="you">あなたの会社のお金の流れは…</div>
     <div class="card rcard">
-      <div class="emb">${t.emoji}</div>
+      <div class="emb">${t.img ? `<img src="${t.img}" alt="">` : t.emoji}</div>
       <div class="tname">${t.name}</div>
       <div class="tcatch">${t.catch}</div>
       <div class="desc">${t.desc}</div>
@@ -282,30 +313,19 @@ function result() {
     <div class="card" style="margin-top:14px"><h3>▼ こんなこと、ありませんか？</h3>
       <ul class="signs">${t.signs.map((s) => `<li>${s}</li>`).join("")}</ul>
     </div>
-    <div class="card" style="margin-top:14px"><h3>▼ お金の流れの通信簿</h3>
-      ${stats.map((a, i) => `<div class="stat"><span>${a}</span><div class="track"><div class="fill" data-w="${val[i]}"></div></div><span class="v">${val[i]}</span></div>`).join("")}
+    <div class="card cta" id="cta">
+      <div class="cta-tag">この続きは、直接お伝えします</div>
+      <div class="ct">「${t.name}」の会社が<br><b>${t.next}</b>ための次の一手</div>
+      <div class="cs">次の一手は、会社ごとに少しずつ違います。<br>あなたの会社の数字を見ながらお話を伺えれば、進む道が見えてきます。<br>${CONFIG.guideName}は中小企業診断士として、<b>ご相談に乗ることができます</b>。</div>
+      <a class="btn btn-cta" href="${CONFIG.contactUrl}" target="_blank" rel="noopener"><span class="ci">💬</span>相談してみる<span class="ca">▶</span></a>
+      <div class="cs2">お問い合わせフォームが開きます</div>
     </div>
-    <div class="card" style="margin-top:14px"><h3>▼ ここから先は、無料相談でお話しします</h3>
-      ${locked.map((s) => `<div class="lock"><span class="k">🔒</span><div class="t">${s}</div><div class="blur">${dummy}</div></div>`).join("")}
-    </div>
-    <div class="card cta">
-      <div class="ct">「${t.name}」の会社が<br>お金を残すための<b>次の一手</b>、<br>一緒に整理しませんか？</div>
-      <div class="cs">初回<b>30分は無料</b>でご相談いただけます。<br>訪問・Zoom どちらでも対応します。</div>
-      <a class="btn btn-cta" href="${CONFIG.contactUrl}" target="_blank" rel="noopener">無料で相談してみる ▶</a>
-    </div>
-    <div class="row">
-      <button class="btn btn-sub" id="share">結果をシェア</button>
-      <button class="btn btn-sub" id="again">もう一度</button>
-    </div>`, () => {
-    setTimeout(() => app.querySelectorAll(".fill").forEach((f) => f.style.width = f.dataset.w + "%"), 300);
+    <a class="sticky" id="sticky" href="${CONFIG.contactUrl}" target="_blank" rel="noopener">💬 診断の続きを相談してみる ▶</a>`, () => {
     coins();
-    document.getElementById("again").onclick = start;
-    document.getElementById("share").onclick = () => {
-      const text = `うちの会社のお金の流れは「${t.name}」でした。あなたの会社は？ #お金の流れ診断`;
-      const url = location.origin + location.pathname;
-      if (navigator.share) navigator.share({ text, url }).catch(() => {});
-      else window.open(`https://twitter.com/intent/tweet?text=${encodeURIComponent(text)}&url=${encodeURIComponent(url)}`, "_blank");
-    };
+    // 画面下の相談ボタン：少し遅れて出し、相談カードが見えている間は隠す
+    const sticky = document.getElementById("sticky"), cta = document.getElementById("cta");
+    setTimeout(() => sticky.classList.add("on"), 1800);
+    new IntersectionObserver(([e]) => sticky.classList.toggle("hide", e.isIntersecting)).observe(cta);
   });
 }
 
